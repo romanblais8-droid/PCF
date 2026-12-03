@@ -5,9 +5,9 @@ import ast.Term
 import java.io.InputStream
 
 object AbstractParser :
-  def analyze(in: InputStream): Term =
+  def analyze(verbose : Boolean, in: InputStream): Term =
     val concreteTree = ConcreteParser.analyze(in)
     val visitor = new ASTVisitor
     val exp = visitor.visit(concreteTree).asInstanceOf[Term]
-    println(s"AST: $exp")
+    if verbose then println(s"AST: $exp")
     exp
